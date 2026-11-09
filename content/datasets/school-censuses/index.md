@@ -56,7 +56,7 @@ dataset:
           value: '3,242'
           alt: 'Map of Nigeria showing the location of senior secondary schools'
       collection: >
-        Web-scraped from [NEMIS](https://nemiserp.com), the national education
+        Web-scraped from [NEMIS](https://emis.education.gov.ng/portal/), the national education
         management information system, with
         [Javier Martínez](https://x.com/javimartzs). That site is only
         intermittently available; the scrape captured every school listed during

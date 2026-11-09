@@ -54,7 +54,7 @@ dataset:
           value: '3 242'
           alt: 'Carte du Nigeria montrant la localisation des écoles du second cycle du secondaire'
       collection: >
-        Extrait du web à partir de [NEMIS](https://nemiserp.com), le système
+        Extrait du web à partir de [NEMIS](https://emis.education.gov.ng/portal/), le système
         national d'information pour la gestion de l'éducation, avec
         [Javier Martínez](https://x.com/javimartzs). Ce site n'est accessible que
         par intermittence ; l'extraction a recueilli toutes les écoles

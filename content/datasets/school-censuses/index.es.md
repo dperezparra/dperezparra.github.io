@@ -54,7 +54,7 @@ dataset:
           value: '3.242'
           alt: 'Mapa de Nigeria con la ubicación de las escuelas de secundaria superior'
       collection: >
-        Obtenido mediante web scraping de [NEMIS](https://nemiserp.com), el
+        Obtenido mediante web scraping de [NEMIS](https://emis.education.gov.ng/portal/), el
         sistema nacional de información para la gestión educativa, junto con
         [Javier Martínez](https://x.com/javimartzs). Ese sitio solo está
         disponible de forma intermitente; la extracción recogió todas las
