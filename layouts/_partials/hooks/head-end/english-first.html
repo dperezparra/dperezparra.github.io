@@ -1,0 +1,53 @@
+{{/* ---------------------------------------------------------------------------
+     English first: a visitor arriving from outside the site (Google, a shared
+     link, a typed address) on a Spanish or French page is sent to the English
+     version of that page. From there the language menu works as usual.
+
+     A Spanish or French page is left alone when the visitor came from another
+     page of this site, or already chose a language in this tab. The choice is
+     recorded on click as well, for browsers that hide the referrer; opening an
+     English page clears it.
+
+     Delete this file to let /es/ and /fr/ links open in their own language.
+--------------------------------------------------------------------------- */}}
+
+{{ $default := "en" }}
+{{ $english := "" }}
+{{ $prefixes := slice }}
+{{ range site.Sites }}
+  {{ if eq .Language.Lang $default }}
+    {{ $english = .Home.RelPermalink }}
+  {{ else }}
+    {{ $prefixes = $prefixes | append .Home.RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ range .Translations }}
+  {{ if eq .Language.Lang $default }}{{ $english = .RelPermalink }}{{ end }}
+{{ end }}
+<script>
+  (function () {
+    var KEY = 'language-chosen';
+    var translated = {{ ne .Language.Lang $default }};
+    var prefixes = {{ $prefixes }};
+    function remember(on) {
+      try { on ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) {}
+    }
+    function chosen() {
+      try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    }
+    if (!translated) {
+      remember(false);
+    } else if (document.referrer.indexOf(location.origin + '/') === 0) {
+      remember(true);
+    } else if (!chosen()) {
+      location.replace({{ $english }} + location.search + location.hash);
+      return;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.origin === location.origin && prefixes.some(function (p) { return a.pathname.indexOf(p) === 0; })) {
+        remember(true);
+      }
+    }, true);
+  })();
+</script>

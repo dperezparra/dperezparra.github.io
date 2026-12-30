@@ -18,6 +18,8 @@ sections:
 
         Me doctoré en Economía en la Université Gustave Eiffel (Érudite). Antes de incorporarme al IRD, fui consultor de investigación en el Africa Gender Innovation Lab del Banco Mundial y en el What Works Hub for Global Education de la Universidad de Oxford, y asistente de investigación en el Centre for the Study of African Economies de Oxford, donde también realicé una estancia como doctorando visitante. También he trabajado como asistente de investigación en la Universidad Autónoma de Madrid y como becario en la Comisión Económica de las Naciones Unidas para África.
       news:
+        - date: 'ene. 2027'
+          text: 'Coorganizador del [**Seminario DIAL de Economía del Desarrollo**](https://dial.ird.fr/seminaires-dial/), Université Paris-Dauphine – PSL'
         - date: 'oct. 2026'
           text: '**Boots in the Beat**, aceptado condicionalmente en *The Economic Journal*'
         - date: 'sept. 2026'
